@@ -1,0 +1,212 @@
+:root {
+    --bg: #f3f4f6;
+    --kartu: #ffffff;
+    --teks: #1f2428;
+    --muted: #64748b;
+    --garis: #dce0e5;
+    --utama: #ea580c;         /* Oranye konstruksi */
+    --utama-gelap: #c2410c;   /* Oranye bata gelap */
+    --utama-lembut: #fff7ed;
+    --header: #1f2428;        /* Abu-abu baja / besi tua */
+    --header-hover: #2d343a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--teks);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Navbar Atas Tengah */
+.topbar {
+    width: 100%;
+    background: var(--header);
+    color: #e5e7eb;
+    border-bottom: 3px solid var(--utama);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.topbar-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 14px 24px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.brand a {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+}
+
+.brand small {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: #fdba74;
+    margin-top: 2px;
+}
+
+.nav-tengah {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-tengah a {
+    color: #d1d5db;
+    text-decoration: none;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+}
+
+.nav-tengah a:hover {
+    background: var(--header-hover);
+    color: #ffffff;
+}
+
+.nav-tengah a.aktif {
+    background: var(--utama);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.nav-pemisah {
+    width: 1px;
+    height: 18px;
+    background: #3f4750;
+    margin: 0 4px;
+}
+
+/* Area Konten Penuh di Bawah */
+main {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 26px 32px 48px;
+    flex: 1;
+}
+
+h1 { margin: 0 0 4px; font-size: 1.55rem; color: var(--header); }
+h2 { margin: 28px 0 10px; font-size: 1.1rem; color: var(--header); }
+.muted { color: var(--muted); margin: 0 0 18px; }
+code { background: #e5e7eb; color: #b45309; padding: 1px 6px; border-radius: 4px; font-size: 0.85em; }
+
+/* Kartu Ringkasan Dashboard */
+.kartu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 14px;
+    margin-bottom: 8px;
+}
+.kartu {
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    border-top: 3px solid var(--utama);
+    border-radius: 10px;
+    padding: 16px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+.kartu span {
+    display: block;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--utama);
+}
+
+/* Tabel */
+.tabel-wrap {
+    overflow-x: auto;
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+}
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--garis); font-size: 0.92rem; }
+th { background: #eceff2; color: var(--header); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--utama-lembut); }
+.r { text-align: right; }
+.kosong { text-align: center; color: var(--muted); padding: 24px; }
+
+/* Form & Tombol */
+.baris-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+.baris-form label { width: 100%; font-size: 0.85rem; color: var(--muted); }
+input, select {
+    padding: 8px 10px;
+    border: 1px solid var(--garis);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    background: #ffffff;
+}
+input:focus, select:focus {
+    outline: 2px solid #fed7aa;
+    border-color: var(--utama);
+}
+button {
+    padding: 8px 16px;
+    background: var(--utama);
+    color: #ffffff;
+    border: 0;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+button:hover { background: var(--utama-gelap); }
+
+/* Badge & Alert */
+.badge { padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 500; }
+.badge.hijau { background: #dcfce7; color: #166534; }
+.badge.abu { background: #e5e7eb; color: #4b5563; }
+
+.alert { padding: 11px 14px; border-radius: 8px; margin-bottom: 16px; border: 1px solid; }
+.alert.sukses { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.alert.error  { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+.alert.info   { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+
+/* Tombol Aksi CRUD Master */
+.aksi { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.btn-sm { padding: 4px 10px; font-size: 0.8rem; border-radius: 5px; text-decoration: none; display: inline-block; border: 0; cursor: pointer; font-weight: 500; }
+.btn-edit { background: #ffedd5; color: #9a3412; }
+.btn-edit:hover { background: #fed7aa; }
+.btn-hapus { background: #fee2e2; color: #991b1b; }
+.btn-hapus:hover { background: #fecaca; }
+.btn-batal { background: #e5e7eb; color: #374151; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: 0.92rem; }
+
+@media (max-width: 760px) {
+    .topbar-inner { padding: 12px 14px; }
+    .nav-pemisah { display: none; }
+    main { padding: 18px 14px 36px; }
+}
